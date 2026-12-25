@@ -1,0 +1,14 @@
+<!doctype html><html lang="fr"><meta charset="utf-8"><title>Lab 12 · Postman</title>
+<style>body{font:18px system-ui;background:#f4f7fa;color:#173553;margin:60px auto;max-width:1180px}
+h1{font-size:38px;letter-spacing:-1px}small{font-weight:bold;color:#216791;letter-spacing:2px}
+table{width:100%;background:white;border-collapse:collapse}th,td{text-align:left;padding:19px;border-bottom:1px solid #d7e0ea}
+th{background:#173553;color:white}b{color:#006b56}code{font-size:16px}pre{font:14px/1.6 Consolas,monospace;background:#112e46;color:white;padding:20px;overflow:auto}</style>
+<small>LAB 12 &nbsp; / &nbsp; POSTMAN ET NEWMAN &nbsp; / &nbsp; GITHUB ACTIONS</small>
+<h1>Le cycle de création et de suppression est validé</h1>
+<p>18 requêtes · 30 assertions réussies · Les réponses 404 confirment que la suppression a pris effet.</p>
+<table><tr><th>Étape</th><th>Requête</th><th>Spring Boot</th><th>Express.js</th><th>Laravel</th></tr><tr><td>Catalogue initial</td><td><code>GET /api/products</code></td><td><b>200</b> · 23 ms</td><td><b>200</b> · 5 ms</td><td><b>200</b> · 15 ms</td></tr><tr><td>Créer</td><td><code>POST /api/products</code></td><td><b>201</b> · 381 ms</td><td><b>201</b> · 16 ms</td><td><b>201</b> · 41 ms</td></tr><tr><td>Modifier</td><td><code>PUT /api/products/{id}</code></td><td><b>200</b> · 78 ms</td><td><b>200</b> · 10 ms</td><td><b>200</b> · 11 ms</td></tr><tr><td>Relire</td><td><code>GET /api/products/{id}</code></td><td><b>200</b> · 7 ms</td><td><b>200</b> · 5 ms</td><td><b>200</b> · 9 ms</td></tr><tr><td>Supprimer</td><td><code>DELETE /api/products/{id}</code></td><td><b>204</b> · 59 ms</td><td><b>204</b> · 4 ms</td><td><b>204</b> · 13 ms</td></tr><tr><td>Vérifier la suppression</td><td><code>GET /api/products/{id}</code></td><td><b>404</b> · 8 ms</td><td><b>404</b> · 3 ms</td><td><b>404</b> · 13 ms</td></tr></table><h2>Services Docker Compose</h2><pre>NAME          IMAGE           COMMAND                  SERVICE   CREATED          STATUS                    PORTS
+express_app   lab12-express   &quot;docker-entrypoint.s…&quot;   express   37 seconds ago   Up 24 seconds             127.0.0.1:3000-&gt;3000/tcp
+laravel_app   lab12-laravel   &quot;docker-php-entrypoi…&quot;   laravel   37 seconds ago   Up 24 seconds             127.0.0.1:8000-&gt;8000/tcp, 9000/tcp
+mysql_lab     mysql:8.0       &quot;docker-entrypoint.s…&quot;   mysql     38 seconds ago   Up 36 seconds (healthy)   3306/tcp, 33060/tcp
+spring_app    lab12-spring    &quot;/opt/java/bin/java …&quot;   spring    37 seconds ago   Up 24 seconds             127.0.0.1:8080-&gt;8080/tcp
+</pre></html>

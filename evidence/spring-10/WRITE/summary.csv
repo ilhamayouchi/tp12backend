@@ -1,0 +1,2 @@
+api,users,mode,ramp_s,duration_s,observed_s,requests,avg_ms,p95_ms,rps,errors,error_pct,http_5xx,cpu_pct,memory_mib,peak_mib,samples,codes,methods
+spring,10,WRITE,5,60,58.95,17335,32.99,77,294.05,0,0.0,0,49.48,240.57,252.9,15,"{'201': 5781, '200': 5778, '204': 5776}","{'POST': 5781, 'PUT': 5778, 'DELETE': 5776}"

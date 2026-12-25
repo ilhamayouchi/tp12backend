@@ -1,0 +1,2 @@
+api,users,mode,ramp_s,duration_s,observed_s,requests,avg_ms,p95_ms,rps,errors,error_pct,http_5xx,cpu_pct,memory_mib,peak_mib,samples,codes,methods
+express,100,WRITE,20,120,119.09,82845,132.82,195,695.63,0,0.0,0,48.54,34.88,35.61,30,"{'201': 27648, '200': 27611, '204': 27586}","{'POST': 27648, 'PUT': 27611, 'DELETE': 27586}"

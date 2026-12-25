@@ -1,0 +1,2 @@
+api,users,mode,ramp_s,duration_s,observed_s,requests,avg_ms,p95_ms,rps,errors,error_pct,http_5xx,cpu_pct,memory_mib,peak_mib,samples,codes,methods
+laravel,100,GET,20,120,119.59,10846,1019.42,1152,90.69,0,0.0,0,49.07,58.41,60.05,31,{'200': 10846},{'GET': 10846}

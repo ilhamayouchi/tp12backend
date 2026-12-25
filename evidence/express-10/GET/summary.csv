@@ -1,0 +1,2 @@
+api,users,mode,ramp_s,duration_s,observed_s,requests,avg_ms,p95_ms,rps,errors,error_pct,http_5xx,cpu_pct,memory_mib,peak_mib,samples,codes,methods
+express,10,GET,5,60,59.12,69676,8.18,52,1178.57,0,0.0,0,50.38,32.71,33.21,15,{'200': 69676},{'GET': 69676}

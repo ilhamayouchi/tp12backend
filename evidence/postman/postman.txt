@@ -1,0 +1,110 @@
+newman
+
+Lab 12 • Connectivité et CRUD
+
+❏ spring
+↳ Catalogue initial
+  GET http://127.0.0.1:8080/api/products [200 OK, 290B, 23ms]
+  ✓  HTTP 200
+  ✓  Trois produits initiaux
+
+↳ Créer
+  POST http://127.0.0.1:8080/api/products [201 Created, 210B, 381ms]
+  ✓  HTTP 201
+  ✓  Identifiant attribué
+
+↳ Modifier
+  PUT http://127.0.0.1:8080/api/products/4 [200 OK, 205B, 78ms]
+  ✓  HTTP 200
+  ✓  Produit modifié
+
+↳ Relire
+  GET http://127.0.0.1:8080/api/products/4 [200 OK, 208B, 7ms]
+  ✓  HTTP 200
+  ✓  Produit modifié
+
+↳ Supprimer
+  DELETE http://127.0.0.1:8080/api/products/4 [204 No Content, 112B, 59ms]
+  ✓  HTTP 204
+
+↳ Vérifier la suppression
+  GET http://127.0.0.1:8080/api/products/4 [404 Not Found, 130B, 8ms]
+  ✓  HTTP 404
+
+❏ express
+↳ Catalogue initial
+  GET http://127.0.0.1:3000/api/products [200 OK, 362B, 5ms]
+  ✓  HTTP 200
+  ✓  Trois produits initiaux
+
+↳ Créer
+  POST http://127.0.0.1:3000/api/products [201 Created, 281B, 16ms]
+  ✓  HTTP 201
+  ✓  Identifiant attribué
+
+↳ Modifier
+  PUT http://127.0.0.1:3000/api/products/5 [200 OK, 276B, 10ms]
+  ✓  HTTP 200
+  ✓  Produit modifié
+
+↳ Relire
+  GET http://127.0.0.1:3000/api/products/5 [200 OK, 276B, 5ms]
+  ✓  HTTP 200
+  ✓  Produit modifié
+
+↳ Supprimer
+  DELETE http://127.0.0.1:3000/api/products/5 [204 No Content, 175B, 4ms]
+  ✓  HTTP 204
+
+↳ Vérifier la suppression
+  GET http://127.0.0.1:3000/api/products/5 [404 Not Found, 275B, 3ms]
+  ✓  HTTP 404
+
+❏ laravel
+↳ Catalogue initial
+  GET http://127.0.0.1:8000/api/products [200 OK, 347B, 15ms]
+  ✓  HTTP 200
+  ✓  Trois produits initiaux
+
+↳ Créer
+  POST http://127.0.0.1:8000/api/products [201 Created, 267B, 41ms]
+  ✓  HTTP 201
+  ✓  Identifiant attribué
+
+↳ Modifier
+  PUT http://127.0.0.1:8000/api/products/6 [200 OK, 262B, 11ms]
+  ✓  HTTP 200
+  ✓  Produit modifié
+
+↳ Relire
+  GET http://127.0.0.1:8000/api/products/6 [200 OK, 262B, 9ms]
+  ✓  HTTP 200
+  ✓  Produit modifié
+
+↳ Supprimer
+  DELETE http://127.0.0.1:8000/api/products/6 [204 No Content, 197B, 13ms]
+  ✓  HTTP 204
+
+↳ Vérifier la suppression
+  GET http://127.0.0.1:8000/api/products/6 [404 Not Found, 300B, 13ms]
+  ✓  HTTP 404
+
+┌─────────────────────────┬───────────────────┬──────────────────┐
+│                         │          executed │           failed │
+├─────────────────────────┼───────────────────┼──────────────────┤
+│              iterations │                 1 │                0 │
+├─────────────────────────┼───────────────────┼──────────────────┤
+│                requests │                18 │                0 │
+├─────────────────────────┼───────────────────┼──────────────────┤
+│            test-scripts │                18 │                0 │
+├─────────────────────────┼───────────────────┼──────────────────┤
+│      prerequest-scripts │                 0 │                0 │
+├─────────────────────────┼───────────────────┼──────────────────┤
+│              assertions │                30 │                0 │
+├─────────────────────────┴───────────────────┴──────────────────┤
+│ total run duration: 986ms                                      │
+├────────────────────────────────────────────────────────────────┤
+│ total data received: 855B (approx)                             │
+├────────────────────────────────────────────────────────────────┤
+│ average response time: 38ms [min: 3ms, max: 381ms, s.d.: 85ms] │
+└────────────────────────────────────────────────────────────────┘

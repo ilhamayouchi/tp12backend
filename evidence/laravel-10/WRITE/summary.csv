@@ -1,0 +1,2 @@
+api,users,mode,ramp_s,duration_s,observed_s,requests,avg_ms,p95_ms,rps,errors,error_pct,http_5xx,cpu_pct,memory_mib,peak_mib,samples,codes,methods
+laravel,10,WRITE,5,60,59.1,3802,151.27,197,64.33,0,0.0,0,51.51,58.79,59.22,15,"{'201': 1271, '200': 1267, '204': 1264}","{'POST': 1271, 'PUT': 1267, 'DELETE': 1264}"

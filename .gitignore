@@ -8,3 +8,4 @@ target/
 /reports/
 .DS_Store
 /results/
+!evidence/**/*.log

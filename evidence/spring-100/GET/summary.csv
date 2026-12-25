@@ -1,0 +1,2 @@
+api,users,mode,ramp_s,duration_s,observed_s,requests,avg_ms,p95_ms,rps,errors,error_pct,http_5xx,cpu_pct,memory_mib,peak_mib,samples,codes,methods
+spring,100,GET,20,120,119.24,40658,270.99,822,340.97,0,0.0,0,50.28,257.72,272.8,30,{'200': 40658},{'GET': 40658}

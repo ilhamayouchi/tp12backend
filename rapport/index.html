@@ -1,0 +1,299 @@
+<!doctype html><html lang="fr"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lab 12 · Performances des API produit</title>
+<style>
+*{box-sizing:border-box}body{font:16px/1.45 system-ui;margin:0;color:#172c42;background:#f4f7fa}
+main{margin:auto;max-width:1310px;padding:32px 38px}
+h1{font-size:36px;letter-spacing:-1.1px;margin:5px 0}h2{font-size:23px;margin:24px 0 6px}
+p{margin:6px 0 15px}small{font-weight:700;color:#265e85;letter-spacing:2px}
+nav{display:flex;gap:10px;margin:18px 0}button{cursor:pointer;background:#fff;color:#123b56;border:1px solid #aac1d2;padding:10px 20px;border-radius:5px;font-weight:700}button[aria-pressed=true]{background:#123b56;color:white}
+.wrap{overflow:auto}table{width:100%;border-collapse:collapse;background:white;font-variant-numeric:tabular-nums;font-size:15px;white-space:nowrap}
+th,td{padding:9px 12px;text-align:right}th{background:#143553;color:white;font-size:14px}td{border-bottom:1px solid #e3eaf1}
+th:nth-child(2),td:nth-child(2){text-align:left}tr.group td{border-top:2px solid #c2d1df}
+td.rate{min-width:147px;background:linear-gradient(to right,#ccece4 var(--w),transparent var(--w))}
+.best{color:#005440;font-weight:750}.bad{color:#a73612;font-weight:bold}
+footer{font-size:14px;color:#47607a;max-width:1120px;margin-top:15px}
+@media print{nav{display:none}section[hidden]{display:block}section{break-before:page}section:first-of-type{break-before:auto}main{padding:0}th,td{padding:5px;font-size:11px}*{print-color-adjust:exact}}
+</style><main><small>LAB 12 &nbsp; / &nbsp; JMETER 5.6.3 &nbsp; / &nbsp; MYSQL 8</small>
+<h1>Comment évoluent les trois API sous charge ?</h1>
+<p>24 scénarios · 1 282 685 requêtes · 883 échecs · 0,5 CPU et 512 Mio par API</p>
+<nav><button id="read" onclick="show(0)">GET</button><button id="write" onclick="show(1)">POST / PUT / DELETE</button></nav>
+<section id="GET"><h2>Lecture</h2><p>GET renvoie toujours les trois produits initiaux.</p><div class="wrap"><table><thead><tr>
+<th>Utilisateurs</th><th>API</th><th>Moy. (ms)</th><th>P95 (ms)</th><th>Req/s</th><th>Erreurs (%)</th><th>CPU (%)</th><th>RAM (Mio)</th><th>Objectif atteint</th></tr></thead><tbody>
+<tr class="group">
+<td>10</td>
+<td>Spring Boot</td>
+<td>37,79</td>
+<td>90</td>
+<td class="rate" style="--w:17.08%">257,83</td>
+<td>0,0</td>
+<td>48,41</td>
+<td>228,55</td>
+<td>Oui</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Express.js</td>
+<td>8,18</td>
+<td>52</td>
+<td class="rate best" style="--w:78.05%">1178,57</td>
+<td>0,0</td>
+<td>50,38</td>
+<td>32,71</td>
+<td>Oui</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Laravel</td>
+<td>135,76</td>
+<td>190</td>
+<td class="rate" style="--w:4.76%">71,9</td>
+<td>0,0</td>
+<td>50,9</td>
+<td>56,97</td>
+<td>Oui</td>
+</tr>
+<tr class="group">
+<td>50</td>
+<td>Spring Boot</td>
+<td>162,09</td>
+<td>417</td>
+<td class="rate" style="--w:19.75%">298,23</td>
+<td>0,0</td>
+<td>50,15</td>
+<td>242,61</td>
+<td>—</td>
+</tr>
+<tr>
+<td>50</td>
+<td>Express.js</td>
+<td>35,02</td>
+<td>80</td>
+<td class="rate best" style="--w:91.00%">1374,12</td>
+<td>0,0</td>
+<td>48,83</td>
+<td>33,7</td>
+<td>—</td>
+</tr>
+<tr>
+<td>50</td>
+<td>Laravel</td>
+<td>463,29</td>
+<td>508</td>
+<td class="rate" style="--w:6.89%">104,02</td>
+<td>0,0</td>
+<td>50,12</td>
+<td>58,5</td>
+<td>—</td>
+</tr>
+<tr class="group">
+<td>100</td>
+<td>Spring Boot</td>
+<td>270,99</td>
+<td>822</td>
+<td class="rate" style="--w:22.58%">340,97</td>
+<td>0,0</td>
+<td>50,28</td>
+<td>257,72</td>
+<td>—</td>
+</tr>
+<tr>
+<td>100</td>
+<td>Express.js</td>
+<td>102,44</td>
+<td>173</td>
+<td class="rate best" style="--w:59.84%">903,51</td>
+<td>0,0</td>
+<td>48,58</td>
+<td>33,81</td>
+<td>—</td>
+</tr>
+<tr>
+<td>100</td>
+<td>Laravel</td>
+<td>1019,42</td>
+<td>1152</td>
+<td class="rate" style="--w:6.01%">90,69</td>
+<td>0,0</td>
+<td>49,07</td>
+<td>58,41</td>
+<td>—</td>
+</tr>
+<tr class="group">
+<td>200</td>
+<td>Spring Boot</td>
+<td>453,95</td>
+<td>1418</td>
+<td class="rate" style="--w:25.72%">388,38</td>
+<td>0,0</td>
+<td>50,43</td>
+<td>281,46</td>
+<td>—</td>
+</tr>
+<tr>
+<td>200</td>
+<td>Express.js</td>
+<td>116,63</td>
+<td>179</td>
+<td class="rate best" style="--w:100.00%">1509,95</td>
+<td>0,0</td>
+<td>48,93</td>
+<td>36,48</td>
+<td>—</td>
+</tr>
+<tr>
+<td>200</td>
+<td>Laravel</td>
+<td>2180,47</td>
+<td>5789</td>
+<td class="rate" style="--w:5.21%">78,65</td>
+<td>3,593</td>
+<td>49,96</td>
+<td>58,36</td>
+<td>—</td>
+</tr>
+</tbody></table></div></section>
+<section id="WRITE"><h2>Écritures</h2><p>Chaque utilisateur crée un produit, le modifie et le supprime. Le débit compte les requêtes HTTP individuelles.</p><div class="wrap"><table><thead><tr>
+<th>Utilisateurs</th><th>API</th><th>Moy. (ms)</th><th>P95 (ms)</th><th>Req/s</th><th>Erreurs (%)</th><th>CPU (%)</th><th>RAM (Mio)</th><th>Objectif atteint</th></tr></thead><tbody>
+<tr class="group">
+<td>10</td>
+<td>Spring Boot</td>
+<td>32,99</td>
+<td>77</td>
+<td class="rate" style="--w:27.22%">294,05</td>
+<td>0,0</td>
+<td>49,48</td>
+<td>240,57</td>
+<td>—</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Express.js</td>
+<td>11,11</td>
+<td>46</td>
+<td class="rate best" style="--w:80.12%">865,34</td>
+<td>0,0</td>
+<td>48,3</td>
+<td>33,31</td>
+<td>—</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Laravel</td>
+<td>151,27</td>
+<td>197</td>
+<td class="rate" style="--w:5.96%">64,33</td>
+<td>0,0</td>
+<td>51,51</td>
+<td>58,79</td>
+<td>—</td>
+</tr>
+<tr class="group">
+<td>50</td>
+<td>Spring Boot</td>
+<td>135,61</td>
+<td>322</td>
+<td class="rate" style="--w:33.01%">356,54</td>
+<td>0,0</td>
+<td>50,29</td>
+<td>256,21</td>
+<td>Oui</td>
+</tr>
+<tr>
+<td>50</td>
+<td>Express.js</td>
+<td>46,28</td>
+<td>87</td>
+<td class="rate best" style="--w:96.25%">1039,56</td>
+<td>0,0</td>
+<td>50,86</td>
+<td>33,69</td>
+<td>Oui</td>
+</tr>
+<tr>
+<td>50</td>
+<td>Laravel</td>
+<td>560,88</td>
+<td>752</td>
+<td class="rate" style="--w:7.95%">85,82</td>
+<td>0,0</td>
+<td>47,37</td>
+<td>59,38</td>
+<td class="bad">Non</td>
+</tr>
+<tr class="group">
+<td>100</td>
+<td>Spring Boot</td>
+<td>261,29</td>
+<td>708</td>
+<td class="rate" style="--w:32.76%">353,89</td>
+<td>0,0</td>
+<td>50,43</td>
+<td>282,72</td>
+<td>—</td>
+</tr>
+<tr>
+<td>100</td>
+<td>Express.js</td>
+<td>132,82</td>
+<td>195</td>
+<td class="rate best" style="--w:64.40%">695,63</td>
+<td>0,0</td>
+<td>48,54</td>
+<td>34,88</td>
+<td>—</td>
+</tr>
+<tr>
+<td>100</td>
+<td>Laravel</td>
+<td>1084,63</td>
+<td>1218</td>
+<td class="rate" style="--w:7.86%">84,95</td>
+<td>0,0</td>
+<td>49,61</td>
+<td>59,55</td>
+<td>—</td>
+</tr>
+<tr class="group">
+<td>200</td>
+<td>Spring Boot</td>
+<td>324,9</td>
+<td>1006</td>
+<td class="rate" style="--w:50.26%">542,87</td>
+<td>0,0</td>
+<td>50,23</td>
+<td>321,63</td>
+<td>Oui</td>
+</tr>
+<tr>
+<td>200</td>
+<td>Express.js</td>
+<td>163,03</td>
+<td>223</td>
+<td class="rate best" style="--w:100.00%">1080,11</td>
+<td>0,0</td>
+<td>50,96</td>
+<td>36,59</td>
+<td>Oui</td>
+</tr>
+<tr>
+<td>200</td>
+<td>Laravel</td>
+<td>2554,81</td>
+<td>8206</td>
+<td class="rate" style="--w:6.26%">67,6</td>
+<td>6,3713</td>
+<td>50,03</td>
+<td>58,97</td>
+<td class="bad">Non</td>
+</tr>
+</tbody></table></div></section>
+<footer>Le P95 est le temps en dessous duquel se situent au moins 95 % des requêtes. Les barres indiquent le débit dans chaque scénario. CPU et RAM représentent les moyennes du conteneur de l’API. Un tiret indique que le sujet ne fixe aucun seuil. Objectifs sur la moyenne et les erreurs : GET à 10 &lt; 200 ms sans 5xx, écritures à 50 &lt; 300 ms et &lt; 1 %, à 200 &lt; 500 ms et &lt; 2 %. Une seule exécution par configuration.</footer>
+<script>
+function show(i){
+ ['GET','WRITE'].forEach((id,k)=>document.getElementById(id).hidden=i!==k);
+ ['read','write'].forEach((id,k)=>document.getElementById(id).setAttribute('aria-pressed',i===k));
+ location.hash=i?'write':'read';
+}
+show(location.hash==='#write'?1:0);
+</script></main></html>
