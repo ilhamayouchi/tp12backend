@@ -1,0 +1,10 @@
+node_modules/
+vendor/
+target/
+.env
+*.log
+*.sqlite
+.phpunit*
+/reports/
+.DS_Store
+/results/

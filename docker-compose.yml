@@ -1,0 +1,60 @@
+name: lab12
+x-limits: &limits
+  cpus: "0.5"
+  mem_limit: 512m
+  depends_on:
+    mysql: {condition: service_healthy}
+  logging:
+    options: {max-size: "5m", max-file: "2"}
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: mysql_lab
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:?run node scripts/setup.js}
+      MYSQL_DATABASE: products_db
+      MYSQL_USER: lab
+      MYSQL_PASSWORD: ${DB_PASSWORD:?run node scripts/setup.js}
+    volumes:
+      - mysql_data:/var/lib/mysql
+      - ./init.sql:/docker-entrypoint-initdb.d/01-init.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "MYSQL_PWD=$$MYSQL_PASSWORD mysql -h127.0.0.1 -ulab products_db -e 'SELECT id FROM products LIMIT 1'"]
+      interval: 4s
+      timeout: 3s
+      retries: 40
+  spring:
+    <<: *limits
+    build: ./springboot
+    container_name: spring_app
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:mysql://mysql:3306/products_db?allowPublicKeyRetrieval=true&useSSL=false
+      DB_USER: lab
+      DB_PASSWORD: ${DB_PASSWORD}
+      JAVA_TOOL_OPTIONS: -Xms96m -Xmx256m -XX:ActiveProcessorCount=1
+    ports: ["127.0.0.1:${SPRING_PORT:-8080}:8080"]
+  express:
+    <<: *limits
+    build: ./express
+    container_name: express_app
+    environment:
+      DB_HOST: mysql
+      DB_USER: lab
+      DB_PASSWORD: ${DB_PASSWORD}
+      DB_NAME: products_db
+    ports: ["127.0.0.1:${EXPRESS_PORT:-3000}:3000"]
+  laravel:
+    <<: *limits
+    build: ./laravel
+    container_name: laravel_app
+    environment:
+      APP_KEY: ${APP_KEY:?run node scripts/setup.js}
+      DB_HOST: mysql
+      DB_DATABASE: products_db
+      DB_USERNAME: lab
+      DB_PASSWORD: ${DB_PASSWORD}
+      SESSION_DRIVER: file
+      CACHE_STORE: file
+    ports: ["127.0.0.1:${LARAVEL_PORT:-8000}:8000"]
+volumes:
+  mysql_data:
