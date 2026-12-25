@@ -1,0 +1,562 @@
+{
+  "info": {
+    "name": "Lab 12 • Connectivité et CRUD",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "spring",
+      "value": "http://127.0.0.1:8080"
+    },
+    {
+      "key": "express",
+      "value": "http://127.0.0.1:3000"
+    },
+    {
+      "key": "laravel",
+      "value": "http://127.0.0.1:8000"
+    }
+  ],
+  "item": [
+    {
+      "name": "spring",
+      "item": [
+        {
+          "name": "Catalogue initial",
+          "request": {
+            "method": "GET",
+            "url": "{{spring}}/api/products",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ]
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Trois produits initiaux\", () => pm.expect(pm.response.json().map(p=>[p.id,p.name,p.price]).sort((a,b)=>a[0]-b[0])).to.eql([[1,\"Produit A\",10.99],[2,\"Produit B\",15.49],[3,\"Produit C\",7.25]]));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Créer",
+          "request": {
+            "method": "POST",
+            "url": "{{spring}}/api/products",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Test Prod\",\n  \"price\": 12.34\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 201\", () => pm.response.to.have.status(201));",
+                  "pm.test(\"Identifiant attribué\", () => pm.expect(pm.response.json().id).to.be.above(3));",
+                  "pm.collectionVariables.set('productId',pm.response.json().id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Modifier",
+          "request": {
+            "method": "PUT",
+            "url": "{{spring}}/api/products/{{productId}}",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Updated Prod\",\n  \"price\": 20\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Produit modifié\", () => pm.expect(pm.response.json()).to.include({name:\"Updated Prod\",price:20}));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Relire",
+          "request": {
+            "method": "GET",
+            "url": "{{spring}}/api/products/{{productId}}",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ]
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Produit modifié\", () => pm.expect(pm.response.json()).to.include({name:\"Updated Prod\",price:20}));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Supprimer",
+          "request": {
+            "method": "DELETE",
+            "url": "{{spring}}/api/products/{{productId}}",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ]
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 204\", () => pm.response.to.have.status(204));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Vérifier la suppression",
+          "request": {
+            "method": "GET",
+            "url": "{{spring}}/api/products/{{productId}}",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ]
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 404\", () => pm.response.to.have.status(404));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "express",
+      "item": [
+        {
+          "name": "Catalogue initial",
+          "request": {
+            "method": "GET",
+            "url": "{{express}}/api/products",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ]
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Trois produits initiaux\", () => pm.expect(pm.response.json().map(p=>[p.id,p.name,p.price]).sort((a,b)=>a[0]-b[0])).to.eql([[1,\"Produit A\",10.99],[2,\"Produit B\",15.49],[3,\"Produit C\",7.25]]));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Créer",
+          "request": {
+            "method": "POST",
+            "url": "{{express}}/api/products",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Test Prod\",\n  \"price\": 12.34\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 201\", () => pm.response.to.have.status(201));",
+                  "pm.test(\"Identifiant attribué\", () => pm.expect(pm.response.json().id).to.be.above(3));",
+                  "pm.collectionVariables.set('productId',pm.response.json().id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Modifier",
+          "request": {
+            "method": "PUT",
+            "url": "{{express}}/api/products/{{productId}}",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Updated Prod\",\n  \"price\": 20\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Produit modifié\", () => pm.expect(pm.response.json()).to.include({name:\"Updated Prod\",price:20}));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Relire",
+          "request": {
+            "method": "GET",
+            "url": "{{express}}/api/products/{{productId}}",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ]
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Produit modifié\", () => pm.expect(pm.response.json()).to.include({name:\"Updated Prod\",price:20}));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Supprimer",
+          "request": {
+            "method": "DELETE",
+            "url": "{{express}}/api/products/{{productId}}",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ]
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 204\", () => pm.response.to.have.status(204));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Vérifier la suppression",
+          "request": {
+            "method": "GET",
+            "url": "{{express}}/api/products/{{productId}}",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ]
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 404\", () => pm.response.to.have.status(404));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "laravel",
+      "item": [
+        {
+          "name": "Catalogue initial",
+          "request": {
+            "method": "GET",
+            "url": "{{laravel}}/api/products",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ]
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Trois produits initiaux\", () => pm.expect(pm.response.json().map(p=>[p.id,p.name,p.price]).sort((a,b)=>a[0]-b[0])).to.eql([[1,\"Produit A\",10.99],[2,\"Produit B\",15.49],[3,\"Produit C\",7.25]]));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Créer",
+          "request": {
+            "method": "POST",
+            "url": "{{laravel}}/api/products",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Test Prod\",\n  \"price\": 12.34\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 201\", () => pm.response.to.have.status(201));",
+                  "pm.test(\"Identifiant attribué\", () => pm.expect(pm.response.json().id).to.be.above(3));",
+                  "pm.collectionVariables.set('productId',pm.response.json().id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Modifier",
+          "request": {
+            "method": "PUT",
+            "url": "{{laravel}}/api/products/{{productId}}",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Updated Prod\",\n  \"price\": 20\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Produit modifié\", () => pm.expect(pm.response.json()).to.include({name:\"Updated Prod\",price:20}));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Relire",
+          "request": {
+            "method": "GET",
+            "url": "{{laravel}}/api/products/{{productId}}",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ]
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Produit modifié\", () => pm.expect(pm.response.json()).to.include({name:\"Updated Prod\",price:20}));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Supprimer",
+          "request": {
+            "method": "DELETE",
+            "url": "{{laravel}}/api/products/{{productId}}",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ]
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 204\", () => pm.response.to.have.status(204));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Vérifier la suppression",
+          "request": {
+            "method": "GET",
+            "url": "{{laravel}}/api/products/{{productId}}",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ]
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 404\", () => pm.response.to.have.status(404));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+name: Vérification Postman
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  postman:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Démarrer les trois API
+        run: |
+          node scripts/setup.js
+          docker compose up -d --build
+          mkdir -p validation
+          for port in 8080 3000 8000; do
+            curl -fsS --retry 50 --retry-all-errors --retry-delay 2 "http://127.0.0.1:$port/api/products" > "validation/$port.json"
+          done
+          docker compose ps | tee validation/services.txt
+      - name: Vérifier le catalogue et les mutations
+        run: |
+          npx --yes newman@6.2.3 run postman/Lab12.postman_collection.json --color off | tee validation/postman.txt
+          grep -Eq 'assertions.*30.*0' validation/postman.txt
+      - if: failure()
+        run: docker compose logs --tail=30
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: verification
+          path: validation
+      - if: always()
+        run: docker compose down
